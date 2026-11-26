@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab notebook: sessions 1–3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F8FB; --grid:rgba(27,42,74,.07); --ink:#1B2A4A; --pencil:#5B6578; --card:#FFFFFF; --line:#D3DBE7;
+  --hl:#FFE36E; --pass:#237A4B; --pass-bg:#E2F3E9; --fail:#B5352A; --fail-bg:#FBE5E2; --warn:#9A6212; --warn-bg:#FCF0D9;
+  --accent:#2D5BD3; --accent-bg:#E6EDFB; --code-bg:#EDF1F7; --java:#7A4FC4; --java-bg:#EFE8FB;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1B2E; --grid:rgba(160,190,240,.07); --ink:#E6ECF5; --pencil:#A3B0C6; --card:#15243B; --line:#2B3E5D;
+    --hl:#6B5A10; --pass:#6AD19A; --pass-bg:#173A2A; --fail:#F28B7D; --fail-bg:#3E1E1C; --warn:#F2BE6A; --warn-bg:#3A2C12;
+    --accent:#93B3FF; --accent-bg:#1E3156; --code-bg:#0B1626; --java:#C3A6FF; --java-bg:#2A2047;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1B2E; --grid:rgba(160,190,240,.07); --ink:#E6ECF5; --pencil:#A3B0C6; --card:#15243B; --line:#2B3E5D;
+  --hl:#6B5A10; --pass:#6AD19A; --pass-bg:#173A2A; --fail:#F28B7D; --fail-bg:#3E1E1C; --warn:#F2BE6A; --warn-bg:#3A2C12;
+  --accent:#93B3FF; --accent-bg:#1E3156; --code-bg:#0B1626; --java:#C3A6FF; --java-bg:#2A2047;
+  color-scheme: dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background-color:var(--paper);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+img,svg{max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.rail .in{max-width:820px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto}
+nav.rail a{flex:none;text-decoration:none;color:var(--pencil);font-size:14px;padding:4px 10px;border-radius:999px;border:1px solid transparent}
+nav.rail a:hover{color:var(--ink);border-color:var(--line)}
+main{max-width:820px;margin:0 auto;padding:8px 20px 80px}
+header.cover{padding:48px 0 24px}
+header.cover h1{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(44px,8vw,72px);line-height:1;margin:0 0 12px;letter-spacing:-.5px}
+header.cover p{max-width:60ch;color:var(--pencil);margin:0}
+section{padding:40px 0 8px;border-top:2px dashed var(--line);margin-top:32px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag.ai{background:var(--accent-bg);color:var(--accent)} .tag.java{background:var(--java-bg);color:var(--java)} .tag.now{background:var(--warn-bg);color:var(--warn)}
+h2{font-size:28px;line-height:1.2;margin:0 0 8px;font-weight:600}
+h3{font-size:19px;margin:32px 0 8px;font-weight:600}
+p{max-width:68ch}
+.note{font-family:"Caveat",cursive;font-size:24px;line-height:1.2;color:var(--accent);margin:12px 0}
+.note.java{color:var(--java)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.scroll{overflow-x:auto;margin:16px 0}
+.scroll svg{min-width:620px;display:block}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:14px}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:12px 0;line-height:1.5}
+pre code{background:none;padding:0}
+.big{font-size:40px;font-weight:600;line-height:1}
+.pass{color:var(--pass)} .fail{color:var(--fail)} .warn{color:var(--warn)}
+.strike{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--fail)}
+.sv-box{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.sv-ai{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1}
+.sv-java{fill:var(--java-bg);stroke:var(--java);stroke-width:1}
+.sv-pass{fill:var(--pass-bg);stroke:var(--pass);stroke-width:1}
+.sv-fail{fill:var(--fail-bg);stroke:var(--fail);stroke-width:1}
+.sv-t{fill:var(--ink);font:500 14px "IBM Plex Sans",sans-serif}
+.sv-s{fill:var(--pencil);font:400 12px "IBM Plex Sans",sans-serif}
+.sv-m{fill:var(--ink);font:400 12px "IBM Plex Mono",monospace}
+.sv-big{fill:var(--pass);font:600 30px "IBM Plex Sans",sans-serif}
+.sv-line{stroke:var(--pencil);stroke-width:1.4;fill:none}
+.sv-hand{fill:var(--accent);font:500 18px "Caveat",cursive}
+.dots{display:grid;grid-template-columns:repeat(15,1fr);gap:6px;max-width:560px;margin:16px 0}
+.dot{aspect-ratio:1;display:grid;place-items:center;font-size:11px;border:1.5px solid var(--line);color:var(--pencil);background:var(--card)}
+.dot.ai{border-radius:50%} .dot.java{border-radius:4px}
+.dot.done{background:var(--pass-bg);border-color:var(--pass);color:var(--pass);font-weight:600}
+.dot.now{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--pencil)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border:1.5px solid var(--line);display:inline-block}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--pencil)}
+button[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lru-shelf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.book{min-width:54px;padding:10px 12px;text-align:center;border-radius:6px;border:1.5px solid var(--java);background:var(--java-bg);color:var(--java);font-weight:600}
+.book.sentinel{border-style:dashed;background:transparent;color:var(--pencil);border-color:var(--line);font-weight:400;font-size:13px}
+.book.touched{outline:3px solid var(--hl);outline-offset:2px}
+.chip{display:inline-block;padding:4px 10px;border-radius:6px;background:var(--code-bg);border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.log{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--pencil);min-height:1.6em}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:14px 0}
+.st{border:1.5px solid var(--line);border-radius:8px;padding:10px;background:var(--card);transition:background .25s,border-color .25s}
+.st b{display:block;font-size:14px;font-weight:600}
+.st small{display:block;color:var(--pencil);font-size:12px;line-height:1.35}
+.st.ok{background:var(--pass-bg);border-color:var(--pass)} .st.no{background:var(--fail-bg);border-color:var(--fail)} .st.skip{opacity:.45}
+.verdict{padding:12px 14px;border-radius:8px;font-weight:500}
+.verdict.ok{background:var(--pass-bg);color:var(--pass)} .verdict.no{background:var(--fail-bg);color:var(--fail)} .verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.flow .chip{font-family:"IBM Plex Sans",sans-serif;font-size:14px}
+.arrow{color:var(--pencil)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:500}
+details p{margin:8px 0 2px}
+.steps{list-style:none;padding:0;margin:12px 0}
+.steps li{display:flex;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.steps .s{flex:none;width:76px;font-size:13px;font-weight:600}
+@media (max-width:560px){.dots{grid-template-columns:repeat(10,1fr)} h2{font-size:24px}}
+</style>
+</head>
+<body>
+<nav class="rail" aria-label="Chapters"><div class="in">
+  <a href="#map">The map</a><a href="#evals">S01 evals</a><a href="#office">S03 report office</a><a href="#tests">S03 guarding the guards</a><a href="#interview">Interview cards</a><a href="#next">What’s next</a>
+</div></nav>
+<main>
+
+<header class="cover">
+  <h1>My lab notebook</h1>
+  <p>Everything from Session 1 to today, drawn instead of written. Read it top to bottom once, then come back to any page when a concept gets fuzzy.</p>
+</header>
+
+<section id="map" style="border-top:none;margin-top:0">
+  <h2>The map</h2>
+  <p>The AI track: 15 one-hour sessions, from evals to RAG, cost, tracing and Spring AI. Every build stacks into one capstone: a Q&amp;A service with RAG, evals in CI, cost logging and tracing.</p>
+  <div class="dots" id="dots" aria-label="Progress through 30 sessions"></div>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--pass-bg);border-color:var(--pass)"></i>Done</span>
+    <span><i class="sw" style="background:var(--warn-bg);border-color:var(--warn)"></i>In progress</span>
+  </div>
+  <p class="note">You are here: Session 3, step 2. Finish line: Jan 4, 2027.</p>
+</section>
+
+<section id="evals">
+  <span class="tag ai">Session 1 · AI</span>
+  <h2>Evals: proving the output got better or worse</h2>
+  <p>An eval is a test suite for an LLM’s answers. Without one, “the new prompt feels better” is a guess. With one, it’s a score you can compare.</p>
+  <div class="scroll"><svg viewBox="0 0 760 250" role="img" aria-labelledby="t1"><title id="t1">The Session 1 eval pipeline</title>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="currentColor" stroke-width="1.6" style="stroke:var(--pencil)"/></marker></defs>
+    <rect class="sv-box" x="10" y="60" width="150" height="130" rx="10"/>
+    <text class="sv-t" x="85" y="88" text-anchor="middle">golden.jsonl</text>
+    <text class="sv-s" x="85" y="115" text-anchor="middle">6 hand-written cases</text>
+    <text class="sv-s" x="85" y="137" text-anchor="middle">must say</text>
+    <text class="sv-s" x="85" y="157" text-anchor="middle">must never say</text>
+    <line class="sv-line" x1="162" y1="125" x2="196" y2="125" marker-end="url(#ah)"/>
+    <rect class="sv-box" x="200" y="60" width="190" height="130" rx="10"/>
+    <text class="sv-t" x="295" y="88" text-anchor="middle">summarizer.py</text>
+    <rect class="sv-pass" x="218" y="104" width="154" height="30" rx="6"/>
+    <text class="sv-s" x="295" y="124" text-anchor="middle" style="fill:var(--pass)">Python computes</text>
+    <rect class="sv-ai" x="218" y="144" width="154" height="30" rx="6"/>
+    <text class="sv-s" x="295" y="164" text-anchor="middle" style="fill:var(--accent)">LLM narrates</text>
+    <line class="sv-line" x1="392" y1="125" x2="426" y2="125" marker-end="url(#ah)"/>
+    <rect class="sv-box" x="430" y="60" width="160" height="130" rx="10"/>
+    <text class="sv-t" x="510" y="88" text-anchor="middle">checks.py</text>
+    <text class="sv-s" x="510" y="115" text-anchor="middle">facts present</text>
+    <text class="sv-s" x="510" y="137" text-anchor="middle">no false claims</text>
+    <text class="sv-s" x="510" y="159" text-anchor="middle">no invented conflict</text>
+    <line class="sv-line" x1="592" y1="125" x2="616" y2="125" marker-end="url(#ah)"/>
+    <rect class="sv-box" x="620" y="60" width="130" height="130" rx="10"/>
+    <text class="sv-t" x="685" y="88" text-anchor="middle">run_evals.py</text>
+    <text class="sv-big" x="685" y="140" text-anchor="middle">5/6</text>
+    <text class="sv-s" x="685" y="164" text-anchor="middle">cases passing</text>
+    <text class="sv-hand" x="10" y="36">the answer key</text>
+    <text class="sv-hand" x="430" y="36">the grading rules</text>
+    <text class="sv-hand" x="200" y="226">the app under test</text>
+    <text class="sv-hand" x="620" y="226">the score</text>
+  </svg></div>
+
+  <h3>The golden rule: Python computes, the LLM narrates</h3>
+  <div class="grid">
+    <div class="card"><b class="pass">The accountant (Python)</b><p style="margin:6px 0 0">Does every calculation: percent spent, points behind, status checks. Math in code is exact and testable.</p></div>
+    <div class="card"><b style="color:var(--accent)">The writer (the LLM)</b><p style="margin:6px 0 0">Only turns the accountant’s numbers into readable sentences. It never does arithmetic of its own.</p></div>
+  </div>
+
+  <h3>Three lessons that shaped everything after</h3>
+  <div class="grid">
+    <div class="card">
+      <b>The lying scorer</b>
+      <pre style="margin:8px 0"><code>passed_checks += 1       # bug
+passed_checks += result  # fix</code></pre>
+      <p style="margin:0"><span class="big strike">18/18</span> <span class="big fail">16/17</span></p>
+      <p style="margin:8px 0 0"><mark>A buggy scorer is worse than no scorer: it gives false confidence.</mark></p>
+    </div>
+    <div class="card">
+      <b>Brittle keywords</b>
+      <p style="margin:8px 0">The check looked for <code>conflict</code>. The model wrote <code>contradicts</code>. Same meaning, different word.</p>
+      <p class="note" style="margin:0">This is exactly why Session 3 switched to JSON output.</p>
+    </div>
+    <div class="card">
+      <b>Tests born from bugs</b>
+      <p style="margin:8px 0 0">c05: the status label contradicts the numbers, so the summary must flag it. c06: the model invented a conflict that didn’t exist, so it became a regression test.</p>
+    </div>
+  </div>
+</section>
+
+<section id="office">
+  <span class="tag ai">Session 3 · AI</span>
+  <h2>The report office: three guards at the door</h2>
+  <p>Session 1’s keyword checks broke on one word. So the writer now fills in a <mark>JSON form with fixed boxes</mark>, and three guards check it with plain Python. That means exact checks, 0 API calls, and instant results.</p>
+  <pre><code>{"project": "Demo", "status": "On Track", "conflict": false, "summary": "..."}</code></pre>
+  <h3>Try it: send an output through the office</h3>
+  <div class="row" id="samples" role="group" aria-label="Pick a sample output"></div>
+  <pre id="sampleText" style="white-space:pre-wrap"></pre>
+  <div class="stations" id="stations"></div>
+  <div class="verdict" id="verdict" aria-live="polite"></div>
+  <h3>What each guard checks</h3>
+  <div class="grid">
+    <div class="card"><b>1. The envelope guard</b><br><code>check_valid_json</code><p style="margin:6px 0 0">Can Python open it? Not empty, no markdown fences, no preamble, not cut off, and a <code>{ }</code> object, not a list. Also hands the opened form to guards 2 and 3.</p></div>
+    <div class="card"><b>2. The form clerk</b><br><code>check_required_fields</code><p style="margin:6px 0 0">All 4 boxes present with the right types, project and status match exactly, summary not empty and at most 80 words. Reports every problem at once.</p></div>
+    <div class="card"><b>3. The auditor</b><br><code>check_numbers</code><p style="margin:6px 0 0">Every number in the summary must appear in what Python gave. Anything extra was invented, or the LLM did its own math.</p></div>
+  </div>
+  <p class="note">The auditor’s blind spot: it only sees digits. “About half the budget” has no digits, so it passes. The Session 5 LLM judge covers this.</p>
+</section>
+
+<section id="tests">
+  <span class="tag now">Session 3 · step 2 (in progress)</span>
+  <h2>Guarding the guards with pytest</h2>
+  <p>Everything later trusts the guards’ verdicts, so first we prove they judge correctly, using fake outputs whose right verdict we already know.</p>
+
+  <h3>Who checks the verdict?</h3>
+  <div class="card">
+    <p style="margin:0 0 4px;color:var(--pencil);font-size:14px">Fire drill (before)</p>
+    <div class="flow"><span class="chip">Guard</span><span class="arrow">→</span><span class="chip">17 printed lines</span><span class="arrow">→</span><span class="chip" style="background:var(--warn-bg);border-color:var(--warn);color:var(--warn)">Your eye, remembering each answer</span></div>
+    <p style="margin:12px 0 4px;color:var(--pencil);font-size:14px">pytest (now)</p>
+    <div class="flow"><span class="chip">Guard</span><span class="arrow">→</span><span class="chip">pytest compares with expected</span><span class="arrow">→</span><span class="chip" style="background:var(--pass-bg);border-color:var(--pass);color:var(--pass)">6 passed</span><span class="chip" style="background:var(--fail-bg);border-color:var(--fail);color:var(--fail)">or a loud red fail</span></div>
+  </div>
+  <p class="note">If a guard is “simplified” to always return True, the broken lines flip from FAIL to PASS. Green looks reassuring to the eye. pytest isn’t fooled.</p>
+
+  <h3>pytest’s three rules</h3>
+  <div class="grid">
+    <div class="card"><b>File</b><p style="margin:6px 0 0">named <code>test_*.py</code></p></div>
+    <div class="card"><b>Function</b><p style="margin:6px 0 0">named <code>test_*</code></p></div>
+    <div class="card"><b>assert</b><p style="margin:6px 0 0">true = silent, false = that test fails and pytest shows the actual values</p></div>
+  </div>
+
+  <h3>Every test: arrange, act, assert</h3>
+  <div class="scroll"><svg viewBox="0 0 760 190" role="img" aria-labelledby="t2"><title id="t2">Arrange act assert for the good envelope test</title>
+    <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--pencil)" stroke-width="1.6"/></marker></defs>
+    <rect class="sv-box" x="10" y="40" width="200" height="110" rx="10"/>
+    <text class="sv-t" x="110" y="70" text-anchor="middle">Arrange</text>
+    <text class="sv-m" x="110" y="102" text-anchor="middle">GOOD envelope</text>
+    <line class="sv-line" x1="212" y1="95" x2="256" y2="95" marker-end="url(#ah2)"/>
+    <rect class="sv-ai" x="260" y="40" width="220" height="110" rx="10"/>
+    <text class="sv-t" x="370" y="70" text-anchor="middle">Act</text>
+    <text class="sv-m" x="370" y="102" text-anchor="middle">check_valid_json(GOOD)</text>
+    <line class="sv-line" x1="482" y1="95" x2="526" y2="95" marker-end="url(#ah2)"/>
+    <rect class="sv-pass" x="530" y="20" width="220" height="150" rx="10"/>
+    <text class="sv-t" x="640" y="50" text-anchor="middle">Assert</text>
+    <text class="sv-m" x="640" y="84" text-anchor="middle">passed is True</text>
+    <text class="sv-m" x="640" y="112" text-anchor="middle">msg == "ok"</text>
+    <text class="sv-m" x="640" y="140" text-anchor="middle">data["project"] == "Demo"</text>
+  </svg></div>
+
+  <h3>parametrize: one test function, one run per row</h3>
+  <div class="scroll"><svg viewBox="0 0 760 270" role="img" aria-labelledby="t3"><title id="t3">Five table rows feed one test function, producing five PASSED results</title>
+    <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--pencil)" stroke-width="1.6"/></marker></defs>
+    <g id="prow"></g>
+    <rect class="sv-ai" x="330" y="107" width="190" height="56" rx="10"/>
+    <text class="sv-t" x="425" y="131" text-anchor="middle">One test function</text>
+    <text class="sv-s" x="425" y="151" text-anchor="middle">output, reason</text>
+  </svg></div>
+
+  <h3>Fail for the right reason</h3>
+  <p>Imagine the fence check got deleted by accident. The fenced text still fails, just as “not valid JSON”. Only checking the reason exposes it.</p>
+  <div class="grid">
+    <div class="card"><b>Healthy guard</b><p style="margin:6px 0"><code>FAIL: wrapped in markdown fences</code></p><p style="margin:0" class="pass">passed is False: green<br>reason in msg: green</p></div>
+    <div class="card" style="border-color:var(--fail)"><b>Fence check deleted</b><p style="margin:6px 0"><code>FAIL: not valid JSON</code></p><p style="margin:0"><span class="pass">passed is False: green, bug hidden</span><br><span class="fail">reason in msg: red, bug caught</span></p></div>
+  </div>
+
+  <h3>The bug you fixed: <code>is</code> vs <code>in</code></h3>
+  <div class="grid">
+    <div class="card" style="border-color:var(--fail)"><b class="fail">is: the same object?</b>
+      <div class="flow" style="margin-top:8px"><span class="chip">"empty output"<br><small>made in the test</small></span><span class="chip">"empty output"<br><small>made in the guard</small></span></div>
+      <p style="margin:6px 0 0">Two separate objects, so <code>is</code> says False. It’s Java’s <code>==</code> on objects.</p></div>
+    <div class="card" style="border-color:var(--pass)"><b class="pass">in: is the text inside?</b>
+      <p style="margin:8px 0"><code>wrapped in <mark>markdown fences</mark></code></p>
+      <p style="margin:0">The reason appears inside the message, so <code>in</code> says True.</p></div>
+  </div>
+  <p class="note">Use is only for True, False and None. For text, use == (Java’s .equals) or in.</p>
+
+  <h3>The form clerk’s tests: boundary and every problem at once</h3>
+  <div class="grid">
+    <div class="card"><b>Test the edge, not just past it</b><p style="margin:6px 0 0">A clerk written with <code>&gt;=</code> instead of <code>&gt;</code> still fails 81 words. Only a test at exactly 80 tells the two apart.</p></div>
+    <div class="card"><b>One form, two problems</b><p style="margin:6px 0 0">Each drill form had one problem, so a clerk that stops at the first one would look fine. A form with two problems proves the clerk reports everything at once.</p></div>
+    <div class="card"><b>Copy BASE, never change it</b><p style="margin:6px 0 0"><code>{**BASE, ...}</code> makes a fresh copy. Changing BASE directly damages it for every test after, so results depend on test order.</p></div>
+  </div>
+
+  <h3>Bugs caught in the tests themselves</h3>
+  <p>Tests are code too. All four of these were in the test, and the guards were right every time.</p>
+  <div class="grid">
+    <div class="card"><b>JSON vs Python spelling</b><p style="margin:6px 0">Inside quotes it’s JSON text: <code>false</code>, <code>true</code>, <code>null</code>. Outside quotes it’s Python: <code>False</code>, <code>True</code>, <code>None</code>.</p><p style="margin:0" class="fail"><code>'"conflict": False'</code> fails at char 54</p></div>
+    <div class="card"><b>ids match by position</b><p style="margin:6px 0 0">Swap two rows and forget the ids, and the tests still pass with the wrong names. A future failure would send you to the wrong check.</p></div>
+    <div class="card"><b>Make asserts explain themselves</b><p style="margin:6px 0"><code>assert passed is True, msg</code></p><p style="margin:0">Turns a bare <code>False is True</code> into the guard’s actual reason.</p></div>
+    <div class="card"><b>Save before you run</b><p style="margin:6px 0 0">A white dot on the VS Code tab means unsaved. Tests run on what’s on disk, not what’s on screen.</p></div>
+  </div>
+  <p class="note">The habit that caught all four: read the actual value first, then decide which side is wrong.</p>
+
+  <h3>Your test file so far</h3>
+  <pre><code>GOOD = '{"project": "Demo", "status": "On Track", "conflict": false, "summary": "All fine."}'
+
+def test_valid_json_accepts_good_envelope():
+    passed, msg, data = check_valid_json(GOOD)
+    assert passed is True
+    assert msg == "ok"
+    assert data["project"] == "Demo"
+
+@pytest.mark.parametrize("output, reason", [...5 rows...], ids=[...])
+def test_valid_json_rejects_broken_envelopes(output, reason):
+    passed, msg, data = check_valid_json(output)
+    assert passed is False
+    assert reason in msg
+    assert data is None</code></pre>
+</section>
+
+<section id="interview">
+  <h2>Interview cards</h2>
+  <p>Answer out loud first, then open the card.</p>
+  <h3>Session 1</h3>
+  <details><summary>What is an eval, and why a golden dataset?</summary><p>An eval is an automated test suite for LLM outputs. The golden dataset is hand-written inputs plus what a good answer must and must never say, so every prompt change is scored against the same answer key.</p></details>
+  <details><summary>Why is a buggy scorer worse than no scorer?</summary><p>No scorer leaves you cautious. A buggy scorer shows a perfect score while real checks fail, so you ship with false confidence.</p></details>
+  <h3>Session 3</h3>
+  <details><summary>Why use code-based graders before an LLM judge?</summary><p>They’re free, instant and exact. They catch format and number errors with certainty, leaving the judge only what code can’t see, such as vague wording.</p></details>
+  <details><summary>Why make the LLM return JSON?</summary><p>Fixed boxes make grading exact. Keyword matching on free text breaks when the model picks a synonym.</p></details>
+  <details><summary>Why write tests for the graders themselves?</summary><p>A test turns the expected verdict into code, so a guard that silently stops guarding fails loudly instead of looking green.</p></details>
+</section>
+
+<section id="next">
+  <h2>What’s next</h2>
+  <ul class="steps">
+    <li><span class="s pass">Done</span><span>Step 0: warm-up, typo fixed, fire drill re-run</span></li>
+    <li><span class="s pass">Done</span><span>Step 1: the three guards in <code>graders.py</code></span></li>
+    <li><span class="s pass">Done</span><span>Step 2b: tests for the envelope guard (6 passed)</span></li>
+    <li><span class="s pass">Done</span><span>Step 2c: tests for the form clerk, including the 80-word boundary and every-problem-at-once (15 passed)</span></li>
+    <li><span class="s warn">Next</span><span>Step 2d: tests for the auditor, then sabotage a guard and watch pytest catch it</span></li>
+    <li><span class="s">Then</span><span>Step 3: <code>summarizer_json.py</code> (1 API call)</span></li>
+    <li><span class="s">Then</span><span>Step 4: <code>run_graders.py</code> on real outputs (6 API calls)</span></li>
+    <li><span class="s">Then</span><span>Step 5: interview questions, commit and push</span></li>
+  </ul>
+  <p class="note">How it stacks: Session 5’s judge covers the auditor’s blind spot. Session 9 runs these tests in CI on every pull request.</p>
+</section>
+</main>
+
+<script>
+(function(){
+  var dots=document.getElementById('dots');
+  for(var n=1;n<=29;n+=2){
+    var d=document.createElement('div');
+    d.className='dot ai'+(n===1?' done':n===3?' now':'');
+    d.textContent=n;
+    d.title='Session '+n;
+    dots.appendChild(d);
+  }
+
+  var stations=[
+    ['The accountant','Python computes the numbers'],
+    ['The writer','LLM fills the JSON form'],
+    ['Envelope guard','check_valid_json'],
+    ['Form clerk','check_required_fields'],
+    ['Auditor','check_numbers']
+  ];
+  var samples=[
+    {k:'Good',t:'{"project": "Demo", "status": "On Track", "conflict": false,\n "summary": "45% of the SAR 9,000,000 budget spent, 5 points behind plan."}',stop:-1},
+    {k:'Fenced',t:'```json\n{"project": "Demo", ...}\n```',stop:2,m:'wrapped in markdown fences'},
+    {k:'Preamble',t:'Here is the summary: {"project": "Demo", ...}',stop:2,m:'not valid JSON: Expecting value (char 0)'},
+    {k:'Text tick',t:'{"project": "Demo", "status": "On Track", "conflict": "false", ...}',stop:3,m:"'conflict' should be bool, got str"},
+    {k:'Too long',t:'{"project": "Demo", ..., "summary": "word word word … (81 words)"}',stop:3,m:'summary is 81 words, limit 80'},
+    {k:'Altered',t:'{..., "summary": "46% of the budget is spent."}   ← Python said 45',stop:4,m:"numbers not given by Python: ['46']"},
+    {k:'Own math',t:'{..., "summary": "SAR 4,950,000 remains."}   ← the LLM subtracted on its own',stop:4,m:"numbers not given by Python: ['4950000']"},
+    {k:'Vague',t:'{..., "summary": "About half the budget is spent."}',stop:-1,blind:true}
+  ];
+  var st=document.getElementById('stations');
+  stations.forEach(function(s,i){var e=document.createElement('div');e.className='st';e.id='st'+i;e.innerHTML='<b>'+s[0]+'</b><small>'+s[1]+'</small>';st.appendChild(e);});
+  var sb=document.getElementById('samples'), timer=null;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  samples.forEach(function(s,i){var b=document.createElement('button');b.textContent=s.k;b.setAttribute('aria-pressed','false');b.onclick=function(){run(i);};sb.appendChild(b);});
+  function run(i){
+    var s=samples[i]; clearTimeout(timer);
+    Array.prototype.forEach.call(sb.children,function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false');});
+    document.getElementById('sampleText').textContent=s.t;
+    var v=document.getElementById('verdict'); v.className='verdict'; v.textContent='';
+    for(var j=0;j<stations.length;j++){document.getElementById('st'+j).className='st';}
+    var j=0;
+    function step(){
+      var el=document.getElementById('st'+j);
+      if(s.stop===j){el.className='st no';v.className='verdict no';v.textContent='Stopped by the '+stations[j][0].toLowerCase()+': '+s.m;
+        for(var r=j+1;r<stations.length;r++){document.getElementById('st'+r).className='st skip';} return;}
+      el.className='st ok'; j++;
+      if(j<stations.length){timer=setTimeout(step,reduce?0:320);}
+      else if(s.blind){v.className='verdict warn';v.textContent='Passed every guard, but it’s vague. No digits means the auditor has nothing to check. This is the blind spot the Session 5 judge will cover.';}
+      else{v.className='verdict ok';v.textContent='Passed all three guards. Every number came from Python.';}
+    }
+    step();
+  }
+  run(0);
+
+  var rows=[['empty','empty output'],['fenced','markdown fences'],['preamble','not valid JSON'],['cut off','not valid JSON'],['a list','expected a JSON object']];
+  var g=document.getElementById('prow'), NS='http://www.w3.org/2000/svg', out='';
+  rows.forEach(function(r,i){
+    var y=20+i*48;
+    out+='<rect class="sv-box" x="10" y="'+y+'" width="270" height="38" rx="6"/>'+
+      '<text class="sv-t" x="24" y="'+(y+24)+'">'+r[0]+'</text>'+
+      '<text class="sv-s" x="268" y="'+(y+24)+'" text-anchor="end">'+r[1]+'</text>'+
+      '<line class="sv-line" x1="282" y1="'+(y+19)+'" x2="328" y2="135" style="opacity:.5"/>'+
+      '<line class="sv-line" x1="522" y1="135" x2="596" y2="'+(y+19)+'" marker-end="url(#ah3)"/>'+
+      '<rect class="sv-pass" x="600" y="'+y+'" width="150" height="38" rx="6"/>'+
+      '<text class="sv-t" x="675" y="'+(y+24)+'" text-anchor="middle" style="fill:var(--pass)">PASSED</text>';
+  });
+  g.innerHTML=out;
+})();
+</script>
+</body>
+</html>
