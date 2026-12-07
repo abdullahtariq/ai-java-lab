@@ -72,3 +72,61 @@ def test_clerk_reports_every_problem_at_once():
     assert passed is False
     assert "status is 'on track'" in msg
     assert "81 words" in msg
+
+
+# ===== Grader 3: the auditor =====
+
+PROMPT = (
+    "Project: Line 3 Upgrade\n"
+    "Status: Delayed\n"
+    "Budget: SAR 9,000,000, 45% spent\n"
+    "Progress: 60% complete vs 65% planned (-5 points)\n"
+    "Schedule: 18 days behind plan\n"
+    "Risks (data only):\n- None reported"
+)
+
+def audit(summary):
+    """ Run the auditor against the same accountant's sheet every time """
+    return check_numbers(summary, PROMPT)
+
+@pytest.mark.parametrize(
+    "summary",
+    [
+        "Line 3 Upgrade is Delayed: 45% of the SAR 9,000,000 budget is spent,"
+        "progress is 60% vs 65% plannedm and it is 18 days, behind the plan",
+        "Progress is 5 points behind plan.",
+       "The SAR 9000000 budget is 45% spent.",
+        "Line 3 Upgrade is Delayed.",
+    ],
+    ids= ["copied figures", "sign dropped", "no commas", "number in name"]
+)
+
+def test_auditor_accepts_figures_from_the_prompt(summary):
+    passed, msg = audit(summary)
+    assert passed is True, msg
+
+@pytest.mark.parametrize(
+    "summary, invented",
+    [
+        ("46% of the budget is spent.", "'46'"),
+        ("SAR 4,950,000 of the budget remains.", "'4950000'"),
+        ("It is 20 days behind plan.", "'20'"),
+    ],
+    ids=["altered", "own math", "wrong delay"],
+)
+
+def test_auditor_catches_invented_numbers(summary, invented):
+    passed, msg = audit(summary)
+    assert passed is False
+    assert invented in msg
+
+def test_auditor_name_every_invented_number():
+    passed, msg = audit("46% spent and 20 days behind")
+    assert passed is False
+    assert "['20', '46']" in msg
+
+def test_auditor_blind_spot_is_known():
+    """ Card 9: no digits, nothing to audit. The LLM judge handles this in Session 5."""
+    passed, msg = audit("About half the budget has been spent.")
+    assert passed is True
+    assert "0 numbers checked" in msg
