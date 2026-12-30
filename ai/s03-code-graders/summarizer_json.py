@@ -14,7 +14,9 @@ SYSTEM = """ You summarize the status of one capital project for an executive
 Return ONLY a JSON object with exactly these keys:
 - "project": the project name exactly as given
 - "status": the status label exactly as given
-- "conflict": true if the status label or risk text contradicts the figures, otherwise false
+- "conflict": true ONLY if the status label or risk text claims something the figures show to be false, otherwise false.
+    A warning about what might happen in the future is not a conflict.
+    Missing information, such as no listed risks, is not a conflict.
 - "summary": 2-3 sentences, at most 80 words, plain text
 
 Rules for summary:
